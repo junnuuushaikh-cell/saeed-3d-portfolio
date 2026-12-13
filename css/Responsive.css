@@ -1,0 +1,78 @@
+@media (max-width: 992px) {
+    .hero-grid,
+    .about-grid,
+    .contact-grid,
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .hero-desc {
+        margin: 0 auto 28px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 68px;
+        right: -100%;
+        width: 260px;
+        height: calc(100vh - 68px);
+        background: rgba(5, 8, 22, 0.96);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 25px;
+        gap: 18px;
+        border-left: 1px solid var(--border-glass);
+        transition: right 0.35s ease;
+    }
+
+    .nav-links.open {
+        right: 0;
+    }
+
+    .hero-name-3d {
+        font-size: 2.3rem;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .profile-3d-frame {
+        width: 240px;
+        height: 240px;
+    }
+
+    .data-chip {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+    }
+
+    .info-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}

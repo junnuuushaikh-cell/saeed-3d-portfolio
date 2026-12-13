@@ -1,0 +1,119 @@
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-image-box {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--glow-purple);
+}
+
+.about-image-box img {
+    width: 100%;
+    display: block;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+.about-image-box:hover img {
+    transform: scale(1.05);
+}
+
+.about-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.7rem;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.about-content p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 24px 0 30px;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 242, 254, 0.14);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.info-item span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+}
+
+.info-item strong {
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+/* Animated Education & Experience Timeline */
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: 40px auto 0;
+    padding-left: 35px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    box-shadow: var(--glow-cyan);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -34px;
+    top: 24px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid var(--bg-dark);
+    box-shadow: var(--glow-cyan);
+}
+
+.timeline-year {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.timeline-item h3 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+}
+
+.timeline-item p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
