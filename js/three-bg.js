@@ -1,219 +1,145 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+// Live 3D Flowing Data Wave & Rotating Gold Data Core (Three.js)
+(function () {
+    const canvas = document.getElementById('bg-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
 
-:root {
-    --bg-dark: #050505;
-    --bg-card: rgba(18, 18, 22, 0.72);
-    --primary: #fbbf24;
-    --secondary: #10b981;
-    --accent: #f59e0b;
-    --text-main: #fafafa;
-    --text-muted: #a1a1aa;
-    --border-glass: rgba(251, 191, 36, 0.18);
-    --glow-cyan: 0 10px 35px rgba(251, 191, 36, 0.22);
-    --glow-purple: 0 10px 35px rgba(16, 185, 129, 0.2);
-    --font-heading: 'Syne', sans-serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
-    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050505, 0.025);
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+    const camera = new THREE.PerspectiveCamera(
+        60,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000
+    );
+    camera.position.set(0, 6, 22);
 
-body {
-    background-color: var(--bg-dark);
-    background-image:
-        radial-gradient(circle at 80% 15%, rgba(251, 191, 36, 0.09), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.08), transparent 45%);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    overflow-x: hidden;
-    line-height: 1.7;
-}
+    const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
 
-#bg-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -2;
-    pointer-events: none;
-}
+    // 1. Live 3D Flowing Data Wave Grid (Bottom Terrain)
+    const cols = 48;
+    const rows = 48;
+    const separation = 1.4;
+    const waveCount = cols * rows;
+    const wavePositions = new Float32Array(waveCount * 3);
+    const waveColors = new Float32Array(waveCount * 3);
 
-.cursor-spotlight {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 70%);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: -1;
-}
+    const colorGold = new THREE.Color(0xfbbf24);
+    const colorEmerald = new THREE.Color(0x10b981);
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
+    let i = 0;
+    for (let ix = 0; ix < cols; ix++) {
+        for (let iy = 0; iy < rows; iy++) {
+            wavePositions[i * 3] = ix * separation - (cols * separation) / 2;
+            wavePositions[i * 3 + 1] = -6;
+            wavePositions[i * 3 + 2] = iy * separation - (rows * separation) / 2;
 
-ul {
-    list-style: none;
-}
+            const mix = colorGold.clone().lerp(colorEmerald, iy / rows);
+            waveColors[i * 3] = mix.r;
+            waveColors[i * 3 + 1] = mix.g;
+            waveColors[i * 3 + 2] = mix.b;
+            i++;
+        }
+    }
 
-.container {
-    width: 90%;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 15px;
-}
+    const waveGeometry = new THREE.BufferGeometry();
+    waveGeometry.setAttribute('position', new THREE.BufferAttribute(wavePositions, 3));
+    waveGeometry.setAttribute('color', new THREE.BufferAttribute(waveColors, 3));
 
-.section {
-    padding: 120px 0 85px;
-    position: relative;
-    z-index: 2;
-}
+    const waveMaterial = new THREE.PointsMaterial({
+        size: 0.16,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85
+    });
 
-.section-title {
-    font-family: var(--font-heading);
-    font-size: 2.8rem;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 14px;
-    background: linear-gradient(120deg, #ffffff 20%, #fbbf24 65%, #10b981 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: -0.5px;
-}
+    const waveMesh = new THREE.Points(waveGeometry, waveMaterial);
+    scene.add(waveMesh);
 
-.section-subtitle {
-    text-align: center;
-    color: var(--text-muted);
-    max-width: 630px;
-    margin: 0 auto 55px;
-    font-size: 1rem;
-}
+    // 2. Centerpiece Rotating 3D Gold Data Core (TorusKnot)
+    const coreGeometry = new THREE.TorusKnotGeometry(4.2, 1.1, 110, 16);
+    const coreMaterial = new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18
+    });
+    const coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+    coreMesh.position.set(8, 2, -6);
+    scene.add(coreMesh);
 
-/* Luxury Obsidian Glass Card */
-.glass-card {
-    background: linear-gradient(145deg, rgba(24, 24, 28, 0.8), rgba(10, 10, 12, 0.65));
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    padding: 30px;
-    position: relative;
-    overflow: hidden;
-    transition: var(--transition);
-    transform-style: preserve-3d;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-}
+    // 3. Outer Orbit Ring
+    const ringGeometry = new THREE.RingGeometry(6.8, 6.95, 64);
+    const ringMaterial = new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.25
+    });
+    const ringMesh = new THREE.Mesh(ringGeometry, ringMaterial);
+    ringMesh.position.set(8, 2, -6);
+    ringMesh.rotation.x = Math.PI / 2.5;
+    scene.add(ringMesh);
 
-.glass-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.08), transparent);
-    transition: left 0.7s ease;
-    pointer-events: none;
-}
+    // Mouse & Scroll Interaction
+    let mouseX = 0;
+    let mouseY = 0;
+    let scrollY = 0;
 
-.glass-card:hover::before {
-    left: 140%;
-}
+    window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
 
-.glass-card:hover {
-    border-color: rgba(251, 191, 36, 0.5);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), var(--glow-cyan);
-}
+    window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+    });
 
-/* Gold Luxury Buttons */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 28px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: var(--transition);
-    border: none;
-    letter-spacing: 0.3px;
-}
+    window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    });
 
-.btn-primary {
-    background: linear-gradient(135deg, #fbbf24, #d97706);
-    color: #050505;
-    box-shadow: 0 6px 24px rgba(251, 191, 36, 0.3);
-}
+    // Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
 
-.btn-primary:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.5);
-}
+        // Animate 3D Wave Ripples
+        const pos = waveGeometry.attributes.position.array;
+        let idx = 0;
+        for (let ix = 0; ix < cols; ix++) {
+            for (let iy = 0; iy < rows; iy++) {
+                pos[idx * 3 + 1] =
+                    -6 +
+                    Math.sin((ix + t * 1.6) * 0.35) * 1.1 +
+                    Math.cos((iy + t * 1.2) * 0.35) * 1.1;
+                idx++;
+            }
+        }
+        waveGeometry.attributes.position.needsUpdate = true;
 
-.btn-outline {
-    background: rgba(24, 24, 28, 0.65);
-    color: var(--text-main);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-}
+        // Rotate Gold Data Core & Orbit Ring
+        coreMesh.rotation.x = t * 0.18 + scrollY * 0.001;
+        coreMesh.rotation.y = t * 0.25;
+        ringMesh.rotation.z = -t * 0.2;
+        ringMesh.rotation.y = t * 0.12;
 
-.btn-outline:hover {
-    background: rgba(251, 191, 36, 0.12);
-    color: var(--primary);
-    transform: translateY(-3px);
-}
+        // Smooth Camera Parallax
+        camera.position.x += (mouseX * 3.5 - camera.position.x) * 0.04;
+        camera.position.y += (6 - mouseY * 2.2 - camera.position.y) * 0.04;
+        camera.lookAt(0, 0, 0);
 
-/* Skill Level Badges */
-.badge {
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-}
+        renderer.render(scene, camera);
+    }
 
-.badge-learning {
-    background: rgba(251, 191, 36, 0.14);
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.38);
-}
-
-.badge-basic {
-    background: rgba(16, 185, 129, 0.14);
-    color: #34d399;
-    border: 1px solid rgba(16, 185, 129, 0.38);
-}
-
-.badge-beginner {
-    background: rgba(255, 255, 255, 0.08);
-    color: #e4e4e7;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-::-webkit-scrollbar-track {
-    background: #050505;
-}
-::-webkit-scrollbar-thumb {
-    background: #27272a;
-    border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #fbbf24;
-}
+    animate();
+})();
