@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaikh Mohammad Said | Aspiring Data Analyst</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Live 3D Three.js Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Logo" onerror="this.style.display='none'">
+                SAID<span>.DATA</span>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="certifications.html">Certifications</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 3D Hero Section -->
+    <main class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-tag">BSc IT (Third Year • 2026/27) | Bhiwandi, India</span>
+                <h1 class="hero-name-3d">Shaikh Mohammad Said</h1>
+                <p class="hero-role">Aspiring Data Analyst &amp; BI Enthusiast</p>
+                <p class="hero-desc">
+                    Turning raw data into meaningful insights through Data Analytics, Data Visualization, and Business Intelligence. Focused on mastering core analytics skills first to build a strong career in Data Analytics and explore global opportunities.
+                </p>
+                <div class="hero-buttons">
+                    <a href="projects.html" class="btn btn-primary">
+                        <i class="fas fa-cube"></i> View 3D Projects
+                    </a>
+                    <a href="resume.html" class="btn btn-outline">
+                        <i class="fas fa-file-alt"></i> View Resume
+                    </a>
+                    <a href="contact.html" class="btn btn-outline">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3D Floating Profile & Data Chips -->
+            <div class="hero-visual">
+                <div class="profile-3d-frame tilt-card animate-float">
+                    <img src="images/profile.jpg" alt="Shaikh Mohammad Said">
+                </div>
+                <div class="data-chip chip-1 animate-float-delay">
+                    <i class="fab fa-python"></i> Python
+                </div>
+                <div class="data-chip chip-2 animate-float">
+                    <i class="fas fa-database"></i> SQL
+                </div>
+                <div class="data-chip chip-3 animate-float">
+                    <i class="fas fa-file-excel"></i> Excel
+                </div>
+                <div class="data-chip chip-4 animate-float-delay">
+                    <i class="fas fa-chart-bar"></i> Power BI
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>SAID<span>.DATA</span></h3>
+                    <p>Shaikh Mohammad Said — Pursuing BSc IT (Third Year, 2026/27) from Bhiwandi, Maharashtra, India. Aspiring Data Analyst passionate about Data Visualization &amp; BI.</p>
+                    <div class="footer-socials">
+                        <a href="https://github.com/" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="mailto:sidduuushaikh1@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="skills.html">Technical Skills</a></li>
+                        <li><a href="projects.html">3D Projects</a></li>
+                        <li><a href="education.html">Education</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <ul>
+                        <li><a href="certifications.html">Certifications</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="resume.html">Resume</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Shaikh Mohammad Said. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js, GSAP & Custom Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="js/three-bg.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
